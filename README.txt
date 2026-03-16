@@ -95,11 +95,13 @@ Example Integration:
     if results['reliability'] < 0.5:
         print("Landscape rugged; increasing solver time.")
 
-7. CITATION
------------
-If you use this metric in your research, please cite:
-Khabour, F. F. (2026). "The Spectral Audit: A Diagnostic Framework for 
-Evaluating QUBO Formulation Quality." Journal of Optimization Theory.
+7. CITATION & DOI
+-----------------
+If you use this framework in your research, please cite:
+
+Khabour, F. F. (2026). The F.K. QUBO Auditor: Spectral Forensic Data 
+and Reproducibility Framework. Figshare. 
+https://doi.org/10.6084/m9.figshare.31744210
 
 ================================================================================
                            "Audit before you solve."
