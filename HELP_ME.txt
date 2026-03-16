@@ -1,0 +1,45 @@
+As established in Khabour (2026), all spectral audits must assume a 10-seed 
+baseline. While $r(Q)$ is deterministic, the searchability of a landscape 
+is stochastic. A 10-seed protocol provides the necessary statistical 
+significance for academic validation.
+---
+
+### 2. HELP.txt (or CLI Help)
+This file should be more functional, explaining what the specific metrics mean to a user 
+who just ran the tool.
+
+```text
+================================================================================
+                         QUBO AUDITOR: HELP & DOCUMENTATION
+================================================================================
+
+TERMINOLOGY GUIDE:
+
+1. FORENSIC PREDICTION
+   This is the estimated reliability of finding the global minimum. 
+   A score < 50% suggests the landscape is fractured or penalties are too high.
+
+2. SPECTRAL ROUGHNESS INDEX [r(Q)]
+   A mathematical measure of the energy landscape's "jaggedness."
+   - LOW (< 1e5):   Smooth funnel; easy for Simulated Annealing.
+   - TRANSITION:    Moderate noise; requires better tuning.
+   - RUGGED (> 1e8): Fractured; requires advanced methods like ECHO.
+
+3. PENALTY DOMINANCE RATIO (PDR)
+   Measures the balance between your constraints and your objective.
+   If PDR > 1e4, your constraints are likely "drowning" the cost function,
+   making the landscape appear rugged even if the underlying problem is simple.
+
+4. COMPLEXITY GAUGE
+   A visual shorthand for the status of your matrix.
+   [ ▲----------------------------- ] -> Healthy
+   [ -----------------------------▲ ] -> Problematic
+
+REPRODUCIBILITY:
+To ensure results are not "seed-lucky," the auditor assumes a 10-seed protocol
+by default. When reporting success rates in research, always cite the 
+10-seed benchmark.
+
+--------------------------------------------------------------------------------
+CONTACT: F.K. (2026) | Ref: Journal of Optimization Theory
+================================================================================

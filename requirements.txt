@@ -1,0 +1,12 @@
+# --- QUBO Auditor Dependencies ---
+# Core math and array manipulation
+numpy>=1.24.0
+
+# Linear algebra and eigenvalue decomposition
+scipy>=1.10.0
+
+# CLI argument parsing (included in standard library, but noted here)
+argparse
+
+# Optional: Data visualization for the Audit reports
+# matplotlib>=3.7.0

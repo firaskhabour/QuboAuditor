@@ -1,0 +1,59 @@
+================================================================================
+                QUBO AUDITOR: MATHEMATICAL & LOGIC REFERENCE
+================================================================================
+Document: Technical Theory | Author: F.K. (2026) | Ref: Spectral Audit Framework
+--------------------------------------------------------------------------------
+
+This document explains the derivation of the metrics displayed on the 
+QUBO Auditor Dashboard.
+
+1. SPECTRAL ROUGHNESS INDEX [r(Q)]
+----------------------------------
+The roughness index measures the "jaggedness" of the energy landscape.
+It is derived from the condition number (kappa) and the spectral distribution:
+
+    r(Q) = κ * √(n_neg + 1)
+
+Where:
+- κ (Kappa): The ratio of the maximum eigenvalue to the minimum eigenvalue.
+- n_neg: The count of negative eigenvalues (indicating curvature directions).
+High r(Q) values indicate a fractured landscape with deep local minima.
+
+2. FORENSIC PREDICTION (Reliability %)
+--------------------------------------
+This is a probabilistic projection of searchability across the 10-SEED 
+DEFAULT protocol. It maps the logarithmic roughness to a 0-1 scale:
+
+    Reliability = max(0, min(1, 1.4 - (log10(r(Q)) / 10)))
+
+- 100% Reliability: A perfectly smooth "funnel" landscape.
+- < 50% Reliability: A "rugged" landscape where the global minimum is 
+  statistically likely to be missed in 5 out of 10 seeds.
+
+3. PENALTY DOMINANCE RATIO (PDR)
+-------------------------------
+PDR identifies if the constraints are "drowning" the objective costs.
+
+    PDR = Mean(|Diagonal Elements|) / Mean(|Non-zero Off-diagonal Elements|)
+
+- If PDR > 1e4: The solver sees a "flat" landscape where the cost 
+  differences are smaller than the machine epsilon relative to penalties.
+
+4. OPTIMIZATION POTENTIAL (+X% Gain)
+------------------------------------
+The Auditor predicts how much reliability can be reclaimed by "Softening" 
+the formulation. 
+
+- High PDR Sensitivity: If PDR is the primary driver of roughness, the 
+  Auditor projects a +15% reliability gain if penalty weights are balanced.
+
+5. THE 10-SEED PROTOCOL
+-----------------------
+Why 10 seeds? In a rugged landscape, a single run might find the minimum 
+by pure chance (luck). The 10-seed protocol measures "Search Stability." 
+If the Auditor predicts 40% reliability, it means the global minimum is 
+expected to be found in 4 out of 10 independent stochastic attempts.
+
+================================================================================
+F.K. (2026) | "In spectra veritas."
+================================================================================
